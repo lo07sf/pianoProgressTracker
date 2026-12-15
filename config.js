@@ -1,0 +1,2 @@
+// 把「鋼琴進度頁」Apps Script 的網址（/exec 結尾）貼在引號裡。不要貼試算表網址，也不要貼輸入頁網址。
+const EXEC_URL = 'https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnRFVQlQ5yEA-I_XXXIpRb22O49t3r3HuTqFHS1v6_minFsP2jvFjy0ys0Q5XP6cPfGT-hQbPMF8OLskj5A_1Xnk4N1jVe91M_wl9N7KyysENAlLnFGk5MYrnODCUqGKiS38g9l3jPQ326zaCJPBMpO0cyp5yubeKaUcq7Wq7DC05b797ceii7vVWc-s2qDh7cs1YiVo-jlyVbfDjE6HSI1jNdNOcDQeU5DfEV7adf7T_TN45-dhVZZpMzu01ox5GBB7mEpMjGdFCuFI73KfvY_aWaRs7g&lib=MbDlZOrJyENPx-EqL4eZhiMcsi1E5Ab0i';

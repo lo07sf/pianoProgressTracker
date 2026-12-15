@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>鋼琴練習進度</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4e63a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="鋼琴進度">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<style>
+:root{--y:#f4e63a;--k:#15150f;--soft:#3f3f2e;--line:#8f8720;--edge:#8d8e80;--off:#d3d4ca;--display:"Abril Fatface","Bodoni MT Black","Didot","Noto Serif TC",serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--y);color:var(--k);font:500 16px/1.65 "Noto Serif TC","Songti TC","PMingLiU",serif;-webkit-text-size-adjust:100%}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #2b7de0;outline-offset:2px}
+.soft{color:var(--soft);font-size:14px}
+.app{height:100%;max-width:520px;margin:auto;display:flex;flex-direction:column;position:relative}
+.scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.cover{flex:none;position:relative;text-align:center;border:20px solid var(--k);border-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cdefs%3E%3Cg%20id%3D%22t%22%3E%3Cpath%20d%3D%22M0%2020Q10%202%2020%2020T40%2020%22%20fill%3D%22none%22%20stroke%3D%22%23f4e63a%22%20stroke-width%3D%222.4%22/%3E%3Cpath%20d%3D%22M9%2012Q20%205%2031%209Q24%2017%2014%2016Z%20M29%2028Q20%2035%208%2031Q15%2023%2025%2024Z%20M3%2033Q2%2026%207%2022Q9%2029%203%2033Z%20M37%207Q38%2014%2033%2018Q31%2011%2037%207Z%22%20fill%3D%22%23f4e63a%22/%3E%3Cpath%20d%3D%22M13%2014Q20%2010%2028%2010M26%2026Q19%2030%2011%2030%22%20fill%3D%22none%22%20stroke%3D%22%2315150f%22/%3E%3C/g%3E%3Cg%20id%3D%22c%22%3E%3Cpath%20d%3D%22M40%2020Q30%204%2020%2012Q10%2018%2014%2027Q17%2033%2020%2040%22%20fill%3D%22none%22%20stroke%3D%22%23f4e63a%22%20stroke-width%3D%222.4%22/%3E%3Cpath%20d%3D%22M8%208Q20%206%2025%2015Q14%2018%208%208Z%20M33%2033Q21%2034%2018%2024Q29%2021%2033%2033Z%20M8%2033Q6%2025%2011%2021Q14%2028%208%2033Z%20M33%208Q34%2015%2029%2019Q26%2012%2033%208Z%22%20fill%3D%22%23f4e63a%22/%3E%3C/g%3E%3C/defs%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20fill%3D%22%2315150f%22/%3E%3Cuse%20href%3D%22%23t%22%20x%3D%2240%22/%3E%3Cuse%20href%3D%22%23t%22%20x%3D%2240%22%20y%3D%2280%22/%3E%3Cuse%20href%3D%22%23t%22%20transform%3D%22translate%2840%2040%29%20rotate%2890%29%22/%3E%3Cuse%20href%3D%22%23t%22%20transform%3D%22translate%28120%2040%29%20rotate%2890%29%22/%3E%3Cuse%20href%3D%22%23c%22/%3E%3Cuse%20href%3D%22%23c%22%20transform%3D%22translate%28120%200%29%20scale%28-1%201%29%22/%3E%3Cuse%20href%3D%22%23c%22%20transform%3D%22translate%280%20120%29%20scale%281%20-1%29%22/%3E%3Cuse%20href%3D%22%23c%22%20transform%3D%22translate%28120%20120%29%20scale%28-1%20-1%29%22/%3E%3Crect%20x%3D%222.5%22%20y%3D%222.5%22%20width%3D%22115%22%20height%3D%22115%22%20fill%3D%22none%22%20stroke%3D%22%23f4e63a%22%20stroke-width%3D%221.6%22/%3E%3Crect%20x%3D%2237.5%22%20y%3D%2237.5%22%20width%3D%2245%22%20height%3D%2245%22%20fill%3D%22none%22%20stroke%3D%22%23f4e63a%22%20stroke-width%3D%221.6%22/%3E%3C/svg%3E") 40 round;padding:10px 6px}
+.big{font:400 36px/1 var(--display);letter-spacing:.02em;text-shadow:2px 2px 0 var(--y),3px 3px 0 var(--k)}
+.title{font-size:16px;font-weight:700;line-height:1.4;margin-top:4px;letter-spacing:.08em}
+.bookhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.bookhead strong{font:400 19px/1.3 var(--display)}
+.bar{display:flex;height:14px;background:#fff;border:1px solid var(--k);border-radius:3px 3px 7px 7px;overflow:hidden;margin-bottom:10px}
+.bar i{display:block;background:var(--k);transition:width .5s}
+.bar i+i{background:var(--y);box-shadow:1px 0 0 var(--k)}
+.keys{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.key{border:1px solid var(--edge);border-radius:2px 2px 6px 6px;background:#fff;height:44px;padding:0 0 4px;display:flex;align-items:flex-end;justify-content:center;font-size:13px;font-variant-numeric:tabular-nums}
+.key.done{background:var(--k);border-color:var(--k);color:var(--y)}
+.key.doing{background:var(--y);border:2px solid var(--k);font-weight:900}
+.key.skip{background:var(--off);text-decoration:line-through;color:#54554a}
+.turn{position:relative;overflow:hidden}
+.leaf{position:absolute;inset:0;z-index:5;background:var(--y)}
+.curl,.cast{position:absolute;inset:0;pointer-events:none}
+.cast{z-index:5;background:linear-gradient(90deg,#0008,#0000 85%)}
+.curl{z-index:6;transform-style:preserve-3d}
+.strip{position:absolute;top:0;transform-origin:0 50%;transform-style:preserve-3d}
+.face{position:absolute;inset:0;clip-path:inset(0);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.back{background:#fbf4a6;transform:rotateY(180deg)}
+.face u{position:absolute;inset:0;z-index:9}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.app{padding-top:calc(14px + env(safe-area-inset-top));overflow:hidden}
+.cover{margin:0 16px 12px}
+#updated{position:absolute;right:6px;bottom:3px;font-size:11px;line-height:1.3;color:var(--k)}
+.body{padding:0 16px calc(28px + env(safe-area-inset-bottom))}
+h2{font-size:17px;line-height:1.5;margin:28px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h2:first-child{margin-top:4px}
+h2 .soft{font-weight:400}
+.now{display:grid;gap:10px}
+.now div{background:#fff;border:1px solid var(--k);padding:12px 14px}
+.now b{display:block;font-size:18px;line-height:1.45}
+.now p{font-size:14px}
+.now .meta{font-weight:700}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--line)}
+li .soft{flex:none}
+.books{display:grid;gap:12px}
+summary{list-style:none;cursor:pointer;padding:6px 0 2px}
+summary::-webkit-details-marker{display:none}
+summary strong::before{content:"";display:inline-block;width:8px;height:8px;border:solid var(--k);border-width:0 2px 2px 0;transform:rotate(-45deg);margin:0 10px 2px 2px;transition:transform .15s}
+details[open] summary strong::before{transform:rotate(45deg)}
+.books .key{height:26px;font-size:11px;padding-bottom:1px}
+.front{border:20px solid var(--k);border-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cdefs%3E%3Cg%20id%3D%22t%22%3E%3Cpath%20d%3D%22M0%2020Q10%202%2020%2020T40%2020%22%20fill%3D%22none%22%20stroke%3D%22%23f4e63a%22%20stroke-width%3D%222.4%22/%3E%3Cpath%20d%3D%22M9%2012Q20%205%2031%209Q24%2017%2014%2016Z%20M29%2028Q20%2035%208%2031Q15%2023%2025%2024Z%20M3%2033Q2%2026%207%2022Q9%2029%203%2033Z%20M37%207Q38%2014%2033%2018Q31%2011%2037%207Z%22%20fill%3D%22%23f4e63a%22/%3E%3Cpath%20d%3D%22M13%2014Q20%2010%2028%2010M26%2026Q19%2030%2011%2030%22%20fill%3D%22none%22%20stroke%3D%22%2315150f%22/%3E%3C/g%3E%3Cg%20id%3D%22c%22%3E%3Cpath%20d%3D%22M40%2020Q30%204%2020%2012Q10%2018%2014%2027Q17%2033%2020%2040%22%20fill%3D%22none%22%20stroke%3D%22%23f4e63a%22%20stroke-width%3D%222.4%22/%3E%3Cpath%20d%3D%22M8%208Q20%206%2025%2015Q14%2018%208%208Z%20M33%2033Q21%2034%2018%2024Q29%2021%2033%2033Z%20M8%2033Q6%2025%2011%2021Q14%2028%208%2033Z%20M33%208Q34%2015%2029%2019Q26%2012%2033%208Z%22%20fill%3D%22%23f4e63a%22/%3E%3C/g%3E%3C/defs%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20fill%3D%22%2315150f%22/%3E%3Cuse%20href%3D%22%23t%22%20x%3D%2240%22/%3E%3Cuse%20href%3D%22%23t%22%20x%3D%2240%22%20y%3D%2280%22/%3E%3Cuse%20href%3D%22%23t%22%20transform%3D%22translate%2840%2040%29%20rotate%2890%29%22/%3E%3Cuse%20href%3D%22%23t%22%20transform%3D%22translate%28120%2040%29%20rotate%2890%29%22/%3E%3Cuse%20href%3D%22%23c%22/%3E%3Cuse%20href%3D%22%23c%22%20transform%3D%22translate%28120%200%29%20scale%28-1%201%29%22/%3E%3Cuse%20href%3D%22%23c%22%20transform%3D%22translate%280%20120%29%20scale%281%20-1%29%22/%3E%3Cuse%20href%3D%22%23c%22%20transform%3D%22translate%28120%20120%29%20scale%28-1%20-1%29%22/%3E%3Crect%20x%3D%222.5%22%20y%3D%222.5%22%20width%3D%22115%22%20height%3D%22115%22%20fill%3D%22none%22%20stroke%3D%22%23f4e63a%22%20stroke-width%3D%221.6%22/%3E%3Crect%20x%3D%2237.5%22%20y%3D%2237.5%22%20width%3D%2245%22%20height%3D%2245%22%20fill%3D%22none%22%20stroke%3D%22%23f4e63a%22%20stroke-width%3D%221.6%22/%3E%3C/svg%3E") 40 round;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:0 8px 90px;z-index:7}
+.front .big{font-size:76px;text-shadow:2px 2px 0 var(--y),4px 4px 0 var(--k)}
+.front .title{font-size:23px;margin-top:22px}
+@media(max-width:350px){.front .big{font-size:62px}}
+</style>
+</head>
+<body>
+<div class="app turn" id="app">
+ <div class="cover"><div class="big" lang="en">PIANO</div><div class="title">鋼琴練習進度</div><div id="updated"></div></div>
+ <div class="scroll" tabindex="0" role="region" aria-label="鋼琴練習進度"><div class="body">
+  <p id="wait" role="status">讀取進度中…</p>
+  <div id="main" hidden>
+   <h2>正在練</h2><div class="now" id="now"></div>
+   <h2>最近過關</h2><ul id="recent"></ul>
+   <h2>每本進度 <span class="soft">點一下看每首狀態</span></h2><div class="books" id="books"></div>
+   <div id="bonusBox"><h2>Bonus Track</h2><ul id="bonus"></ul></div>
+  </div>
+ </div></div>
+ <div class="leaf front" id="front" aria-hidden="true"><div class="big">PIANO</div><div class="title">鋼琴練習進度</div></div>
+</div>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const CLS={'未開始':'','練習中':'doing','已驗收':'done','不練':'skip'};
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const slash=d=>d.replace(/-/g,'/');
+// Asks the Apps Script for the progress. It answers {error} when something is wrong on its side.
+async function load(){
+ if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(EXEC_URL))throw new Error('config.js 還沒有貼上正確的 Apps Script 網址');
+ const r=await fetch(EXEC_URL,{cache:'no-store'}).catch(()=>{throw new Error('連線失敗')});
+ const d=await r.json().catch(()=>{throw new Error('Apps Script 沒有正確回應')});
+ if(d.error)throw new Error(d.error);
+ return d;
+}
+const reason=e=>String(e&&e.message||e||'').replace(/^(Exception|Error): /,'')||'連線失敗';
+function progress(bk){
+ const count=s=>bk.items.filter(p=>p.state===s).length,done=count('已驗收'),doing=count('練習中'),plan=bk.items.length-count('不練');
+ const pct=n=>plan?n/plan*100:0,h=el('div','bookhead'),bar=el('div','bar'),x=el('i'),y=el('i');
+ h.append(el('strong','',bk.name),el('span','',done+' / '+plan+' 首，'+Math.round(pct(done))+'%'));
+ x.style.width=pct(done)+'%';y.style.width=pct(doing)+'%';bar.append(x,y);
+ bar.setAttribute('role','img');bar.setAttribute('aria-label',bk.name+' 完成 '+Math.round(pct(done))+'%');
+ return [h,bar];
+}
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const soft=t=>.5-Math.cos(Math.PI*t)/2,clamp=t=>Math.max(0,Math.min(1,t));
+// Turns `leaf` like a bending sheet of paper: it is cut into strips, and the outer ones lead.
+function curl(box,leaf,ms,back,done){
+ const N=14,W=box.clientWidth,H=leaf.offsetHeight,w=W/N,fx=el('div','curl'),cast=el('div','cast'),strips=[];
+ fx.setAttribute('aria-hidden','true');
+ box.style.perspective=W*4.3+'px';
+ let parent=fx;
+ for(let n=0;n<N;n++){
+  const s=el('div','strip'),f=el('div','face'),r=el('div','face back'),c=leaf.cloneNode(true),u=el('u'),v=el('u');
+  s.style.cssText=`width:${w+1.6}px;height:${H}px;left:${n?w:0}px`;
+  c.style.cssText=`inset:auto;top:0;left:${-n*w}px;width:${W}px;height:${H}px`;
+  f.append(c,u);r.append(v);s.append(f,r);parent.append(s);parent=s;strips.push([s,u,v]);
+ }
+ const draw=t=>{
+  const base=-180*soft(clamp((t-.22)/.78)),tip=-180*soft(clamp(t/.8)),bend=(tip-base)/(N-1);
+  const sh=k=>Math.abs(Math.sin((base+bend*k)*Math.PI/180));
+  strips.forEach(([s,u,v],n)=>{
+   const a=sh(n-.5),b=sh(n+.5);
+   s.style.transform=`rotateY(${n?bend:base}deg)`;
+   u.style.background=`linear-gradient(90deg,rgba(0,0,0,${a*.34}),rgba(0,0,0,${b*.34}))`;
+   v.style.background=`linear-gradient(270deg,rgba(0,0,0,${.05+a*.26}),rgba(0,0,0,${.05+b*.26}))`;
+  });
+  cast.style.opacity=Math.sin(Math.PI*clamp(t/.66))*.55;
+ };
+ draw(back?1:0);leaf.remove();box.append(cast,fx);
+ if(leaf.scrollKeys)fx.querySelectorAll('.inKeys').forEach(k=>k.scrollTop=leaf.scrollKeys);
+ let t0=null;
+ const step=now=>{
+  if(!fx.isConnected)return;
+  if(t0===null)t0=now;
+  const t=clamp((now-t0)/ms);draw(back?1-t:t);
+  if(t<1)requestAnimationFrame(step);else{fx.remove();cast.remove();if(done)done()}
+ };
+ requestAnimationFrame(step);
+}
+const clearTurn=box=>box.querySelectorAll(':scope>.leaf,:scope>.curl,:scope>.cast').forEach(x=>x.remove());
+const row=(left,right)=>{const l=el('li');l.append(el('span','',left),el('span','soft',right));return l};
+const full=p=>p.label+(p.title?' '+p.title:'');
+function render(d){
+ const all=d.books.flatMap(bk=>bk.items),books=d.books.filter(x=>!x.bonus),bonus=d.books.filter(x=>x.bonus).flatMap(x=>x.items);
+ $('updated').textContent=d.updated?'更新 '+d.updated:'';
+ const due=p=>p.plan||'9999',now=all.filter(p=>p.state==='練習中'||p.ask).sort((x,y)=>due(x).localeCompare(due(y)));
+ $('now').replaceChildren(...(now.length?now.map(p=>{
+  const c=el('div');c.append(el('b','',p.label));
+  if(p.title)c.append(el('p','soft',p.title));
+  const meta=[p.state!=='練習中'?p.state:p.plan?'預計 '+slash(p.plan)+' 驗收':'',p.bpm?'♩= '+p.bpm:''].filter(Boolean).join('，');
+  if(meta)c.append(el('p','meta',meta));
+  if(p.ask)c.append(el('p','','想問：'+p.ask));
+  return c}):[el('p','soft','目前沒有標記正在練的曲子。')]));
+ const rec=all.filter(p=>p.date).sort((x,y)=>y.date.localeCompare(x.date)).slice(0,5);
+ $('recent').replaceChildren(...(rec.length?rec.map(p=>row(full(p)+(p.bpm?'（♩= '+p.bpm+'）':''),slash(p.date))):[el('li','soft','還沒有填過關日期的曲子。')]));
+ $('books').replaceChildren(...books.map(bk=>{
+  const b=el('details'),m=el('summary'),g=el('div','keys');m.append(...progress(bk));
+  bk.items.forEach(p=>{const k=el('span','key '+CLS[p.state],p.no);k.setAttribute('aria-label','第 '+p.no+' 首，'+p.state);k.setAttribute('role','img');k.title=[p.title,p.state,p.date?slash(p.date):''].filter(Boolean).join(' ');g.append(k)});
+  b.append(m,g);return b}));
+ $('bonusBox').hidden=!bonus.length;
+ $('bonus').replaceChildren(...bonus.map(p=>row(p.label,p.state+(p.date?' '+slash(p.date):''))));
+}
+// The cover is on screen while the data loads, then turns over.
+const shown=Date.now();
+if(calm())$('front').remove();
+function openCover(){
+ const f=$('front');if(!f)return;
+ setTimeout(()=>{f.removeAttribute('id');curl($('app'),f,1200,false)},Math.max(0,900-(Date.now()-shown)));
+}
+load().then(d=>{render(d);$('wait').hidden=true;$('main').hidden=false;openCover()})
+ .catch(err=>{$('wait').textContent='目前讀不到進度，請稍後再試。（'+reason(err)+'）';openCover()});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
