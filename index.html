@@ -155,7 +155,8 @@ const full=p=>p.label+(p.title?' '+p.title:'');
 function render(d){
  const all=d.books.flatMap(bk=>bk.items),books=d.books.filter(x=>!x.bonus),bonus=d.books.filter(x=>x.bonus).flatMap(x=>x.items);
  $('updated').textContent=d.updated?'更新 '+d.updated:'';
- const due=p=>p.plan||'9999',now=all.filter(p=>p.state==='練習中'||p.ask).sort((x,y)=>due(x).localeCompare(due(y)));
+ // Grouped by book in the order of the books, then by piece number; bonus pieces keep the sheet's order.
+ const now=d.books.flatMap(bk=>bk.items.filter(p=>p.state==='練習中'||p.ask).sort((x,y)=>(Number(x.no)||0)-(Number(y.no)||0)));
  $('now').replaceChildren(...(now.length?now.map(p=>{
   const c=el('div');c.append(el('b','',p.label));
   if(p.title)c.append(el('p','soft',p.title));
